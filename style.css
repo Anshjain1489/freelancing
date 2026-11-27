@@ -1,0 +1,1410 @@
+/* ==========================================================================
+   Wedding Invitation Stylesheet — Nikita & Siddhartha
+   Mobile-first (360px+), blush pink & sage green on warm ivory.
+   Animations stick to transform & opacity for smooth low-end mobile performance.
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #fbf7f0;
+  --bg-ivory-card: #fffdf9;
+  --blush-light: #f6dfe1;
+  --blush-rose: #d49aa4;
+  --blush-deep: #9f5d69;
+  --sage-light: #8fa88b;
+  --sage-deep: #566f53;
+  --sage-dark: #425740;
+  --text-main: #4a3a3e;
+  --text-muted: #68565b;
+
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hindi: 'Noto Serif Devanagari', Georgia, serif;
+
+  --radius-card: 20px;
+  --shadow-soft: 0 10px 30px rgba(74, 58, 62, 0.06);
+  --shadow-btn: 0 6px 18px rgba(86, 111, 83, 0.18);
+  --ease-romantic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Switch font stacks cleanly when Hindi is active */
+html[lang="hi"] {
+  --font-heading: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+  --font-body: 'Noto Serif Devanagari', 'Jost', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(246, 223, 225, 0.48) 0%, transparent 45%),
+    radial-gradient(circle at 88% 38%, rgba(143, 168, 139, 0.15) 0%, transparent 42%),
+    radial-gradient(circle at 18% 78%, rgba(246, 223, 225, 0.38) 0%, transparent 48%);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+html[lang="hi"] body {
+  line-height: 1.78;
+}
+
+body.intro-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+a {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Visible Keyboard Focus */
+:focus-visible {
+  outline: 2.5px solid var(--sage-dark);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   TOP-RIGHT CONTROLS (Language Toggle + Floating Music Button)
+   ========================================================================== */
+.top-controls {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 1px solid rgba(143, 168, 139, 0.55);
+  background: rgba(251, 247, 240, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-main);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(74, 58, 62, 0.08);
+  transition: transform 0.2s var(--ease-romantic), background-color 0.2s ease, opacity 0.35s ease;
+}
+
+.control-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.lang-btn {
+  padding: 0 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.music-btn {
+  width: 40px;
+  padding: 0;
+  gap: 3px;
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.music-btn.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.music-btn .icon-muted {
+  display: block;
+}
+
+.music-btn .icon-sound,
+.music-btn .sound-bars {
+  display: none;
+}
+
+.music-btn.is-playing {
+  border-color: var(--blush-rose);
+  background: rgba(246, 223, 225, 0.85);
+  color: var(--sage-dark);
+}
+
+.music-btn.is-playing .icon-muted {
+  display: none;
+}
+
+.music-btn.is-playing .sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.sound-bars span {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  background: var(--sage-dark);
+  border-radius: 2px;
+  transform-origin: bottom center;
+  animation: eqPulse 0.9s ease-in-out infinite alternate;
+}
+
+.sound-bars span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.sound-bars span:nth-child(3) {
+  animation-delay: 0.44s;
+}
+
+@keyframes eqPulse {
+  0% { transform: scaleY(0.35); }
+  100% { transform: scaleY(1); }
+}
+
+/* ==========================================================================
+   FALLING PETALS LAYER
+   ========================================================================== */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  left: var(--petal-x, 50%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalFall var(--petal-dur, 14s) linear var(--petal-delay, 0s) infinite;
+}
+
+.petals-layer.petals-paused .petal {
+  animation-play-state: paused;
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+  }
+  12% {
+    opacity: var(--petal-alpha, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--petal-drift, 26px), 52vh, 0) rotate(170deg);
+  }
+  88% {
+    opacity: var(--petal-alpha, 0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--petal-drift, 26px) * -0.6), 108vh, 0) rotate(340deg);
+  }
+}
+
+/* ==========================================================================
+   OPENING SCREEN: FLORAL ENVELOPE & WAX SEAL
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(246, 223, 225, 0.52) 0%, rgba(251, 247, 240, 0.95) 64%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  transition: opacity 0.6s var(--ease-romantic);
+}
+
+.intro-overlay.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-corner {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.intro-corner-tl {
+  top: 0;
+  left: 0;
+}
+
+.intro-corner-br {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.intro-pretitle {
+  margin: 0 0 18px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 500;
+}
+
+/* Envelope Container */
+.envelope-wrap {
+  position: relative;
+  width: 280px;
+  height: 196px;
+  margin: 18px 0 24px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.envelope-shadow {
+  position: absolute;
+  inset: 14px 10px -8px;
+  background: rgba(74, 58, 62, 0.12);
+  filter: blur(14px);
+  border-radius: 16px;
+  transition: opacity 0.5s ease;
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #f9e6e8 0%, #f3d7da 100%);
+  border: 1px solid rgba(212, 154, 164, 0.55);
+  border-radius: 10px;
+}
+
+/* Inner Card that glides upward when envelope opens */
+.envelope-card {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  bottom: 14px;
+  background: #fffdf9;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 4px 16px rgba(74, 58, 62, 0.08);
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.75s var(--ease-romantic) 0.24s;
+}
+
+.envelope-card-border {
+  height: 100%;
+  border: 1px solid rgba(212, 154, 164, 0.5);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+}
+
+.envelope-card-names {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.envelope-card-date {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+/* Envelope Front Pocket (sides & bottom triangles) */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fdf5f6 0%, #f6dfe1 100%);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  border: 1px solid rgba(212, 154, 164, 0.45);
+}
+
+.envelope-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(212, 154, 164, 0.16) 100%);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+/* Top Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 118px;
+  z-index: 4;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.65s var(--ease-romantic);
+  backface-visibility: hidden;
+}
+
+.envelope-flap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(175deg, #fff9fa 0%, #f4d8db 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 3px 6px rgba(74, 58, 62, 0.1));
+}
+
+.flap-garland {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Wax Seal */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 108px;
+  z-index: 5;
+  transform: translate(-50%, -50%) scale(1);
+  display: grid;
+  place-items: center;
+  transition: transform 0.42s var(--ease-romantic), opacity 0.35s ease;
+  filter: drop-shadow(0 5px 10px rgba(159, 93, 105, 0.35));
+}
+
+.wax-initials {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fffaf5;
+  text-shadow: 0 1px 2px rgba(74, 58, 62, 0.25);
+}
+
+/* Envelope Opening State */
+.intro-overlay.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -60%) scale(0.75);
+}
+
+.intro-overlay.is-opening .envelope-flap {
+  transform: rotateX(175deg);
+  z-index: 1;
+}
+
+.intro-overlay.is-opening .envelope-card {
+  transform: translateY(-76px);
+  z-index: 3;
+}
+
+.intro-names {
+  margin: 0 0 18px;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.open-invite-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sage-deep);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.2s var(--ease-romantic), background-color 0.2s ease;
+}
+
+.open-invite-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid rgba(212, 154, 164, 0.65);
+  pointer-events: none;
+  animation: btnPulse 2.3s ease-out infinite;
+}
+
+.open-invite-btn:hover {
+  background: var(--sage-dark);
+  transform: translateY(-2px);
+}
+
+.open-invite-btn:active {
+  transform: scale(0.96);
+}
+
+@keyframes btnPulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(1.16, 1.38);
+  }
+}
+
+/* ==========================================================================
+   LAYOUT & SECTION SHARED STYLES
+   ========================================================================== */
+.main-content {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.section {
+  padding: 48px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.95rem, 6vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--text-main);
+}
+
+.section-divider {
+  display: block;
+  margin: 10px auto 0;
+}
+
+/* Scroll Reveal Animation (transform + opacity only) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s var(--ease-romantic), transform 0.75s var(--ease-romantic);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   1. HERO SECTION
+   ========================================================================== */
+.hero-section {
+  padding-top: 56px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-crest {
+  margin-bottom: 10px;
+}
+
+.hero-blessing {
+  max-width: 520px;
+  margin: 0 0 22px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Sequential Hero Entrance after Envelope Opens */
+.hero-anim {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.75s var(--ease-romantic) var(--delay, 0s),
+    transform 0.75s var(--ease-romantic) var(--delay, 0s);
+}
+
+.hero-section.is-revealed .hero-anim {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Arch-Shaped Portrait Frame + Floral Ring */
+.hero-portrait-wrap {
+  position: relative;
+  width: 268px;
+  height: 332px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+}
+
+.floral-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vine-draw {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  transition: stroke-dashoffset 1.9s var(--ease-romantic) 0.35s;
+}
+
+.hero-section.is-revealed .vine-draw {
+  stroke-dashoffset: 0;
+}
+
+.ring-blooms {
+  opacity: 0;
+  transform-origin: center;
+  transform: scale(0.95);
+  transition: opacity 0.9s ease 0.85s, transform 0.9s var(--ease-romantic) 0.85s;
+}
+
+.hero-section.is-revealed .ring-blooms {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.arch-frame {
+  width: 214px;
+  height: 288px;
+  margin-top: 24px;
+  border-radius: 108px 108px 16px 16px;
+  overflow: hidden;
+  border: 2px solid rgba(212, 154, 164, 0.65);
+  background: var(--blush-light);
+  box-shadow: 0 14px 32px rgba(74, 58, 62, 0.12);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.36);
+  transform-origin: 47% 44%;
+}
+
+.hero-names {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.hero-name {
+  font-size: clamp(2.45rem, 9vw, 3.6rem);
+  color: var(--text-main);
+}
+
+.hero-amp {
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blush-deep);
+}
+
+html[lang="hi"] .hero-amp {
+  font-style: normal;
+}
+
+.hero-date-place {
+  margin: 0 0 26px;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--sage-deep);
+  font-weight: 500;
+}
+
+/* Countdown Timer */
+.countdown-wrap {
+  width: 100%;
+  max-width: 440px;
+}
+
+.countdown-caption {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown-box {
+  background: var(--bg-ivory-card);
+  border: 1px solid rgba(212, 154, 164, 0.45);
+  border-radius: 14px;
+  padding: 12px 6px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-num {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--sage-dark);
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.countdown-num.is-ticking {
+  animation: digitFlipFade 0.36s var(--ease-romantic);
+}
+
+@keyframes digitFlipFade {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.countdown-unit {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.countdown-live-msg {
+  margin: 14px 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--blush-deep);
+}
+
+/* ==========================================================================
+   2. OUR STORY (VERTICAL TIMELINE)
+   ========================================================================== */
+.timeline {
+  position: relative;
+  max-width: 580px;
+  margin: 0 auto;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  bottom: 12px;
+  width: 1.5px;
+  background: linear-gradient(180deg, rgba(143, 168, 139, 0.25), rgba(143, 168, 139, 0.75), rgba(212, 154, 164, 0.4));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -28px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg-ivory);
+  border: 1.5px solid var(--sage-light);
+  display: grid;
+  place-items: center;
+}
+
+.marker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blush-rose);
+}
+
+.timeline-card {
+  background: var(--bg-ivory-card);
+  border: 1px solid rgba(212, 154, 164, 0.35);
+  border-radius: var(--radius-card);
+  padding: 18px 18px 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.chapter-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.chapter-title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.chapter-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. CELEBRATIONS SECTION
+   ========================================================================== */
+.days-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.day-card {
+  background: var(--bg-ivory-card);
+  border: 1px solid rgba(143, 168, 139, 0.38);
+  border-radius: var(--radius-card);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.day-card-head {
+  text-align: center;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(212, 154, 164, 0.35);
+}
+
+.day-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--blush-light);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.day-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Staggered Event Reveal + Blooming Flower Icon */
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(251, 247, 240, 0.85);
+  border: 1px solid rgba(212, 154, 164, 0.25);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s var(--ease-romantic) calc(var(--item-index, 0) * 0.12s),
+    transform 0.55s var(--ease-romantic) calc(var(--item-index, 0) * 0.12s);
+}
+
+.reveal-section.is-visible .event-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.event-bloom {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.35) rotate(-30deg);
+  transition:
+    opacity 0.6s var(--ease-romantic) calc(var(--item-index, 0) * 0.12s + 0.12s),
+    transform 0.65s var(--ease-romantic) calc(var(--item-index, 0) * 0.12s + 0.12s);
+}
+
+.reveal-section.is-visible .event-bloom {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.event-name {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.event-time {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--sage-deep);
+}
+
+/* ==========================================================================
+   4. VENUE SECTION
+   ========================================================================== */
+.venue-card {
+  background: var(--bg-ivory-card);
+  border: 1px solid rgba(212, 154, 164, 0.38);
+  border-radius: var(--radius-card);
+  padding: 22px 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.venue-address-block {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.venue-pin-icon {
+  color: var(--blush-deep);
+  margin: 0 auto 6px;
+}
+
+.venue-name {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.venue-address {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.map-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(143, 168, 139, 0.35);
+  background: #efeae0;
+  margin-bottom: 18px;
+}
+
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.venue-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s var(--ease-romantic), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--sage-deep);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  background: var(--sage-dark);
+}
+
+.btn-secondary {
+  background: var(--blush-light);
+  color: var(--text-main);
+  border-color: var(--blush-rose);
+}
+
+.btn-secondary:hover {
+  background: #efd0d4;
+}
+
+/* ==========================================================================
+   5. INVITATION & FAMILY SECTION
+   ========================================================================== */
+.family-card {
+  background: var(--bg-ivory-card);
+  border: 1px solid rgba(212, 154, 164, 0.42);
+  border-radius: var(--radius-card);
+  padding: 26px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.family-lead {
+  margin: 0 0 22px;
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.family-blessings-box {
+  background: rgba(246, 223, 225, 0.3);
+  border: 1px solid rgba(212, 154, 164, 0.35);
+  border-radius: 16px;
+  padding: 18px 14px;
+  margin-bottom: 22px;
+}
+
+.family-subhead {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 600;
+}
+
+.family-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.family-parivar {
+  margin-top: 6px;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--blush-deep);
+}
+
+.family-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   6. TRAVEL & STAY SECTION
+   ========================================================================== */
+.travel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.travel-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--bg-ivory-card);
+  border: 1px solid rgba(143, 168, 139, 0.35);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.travel-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--blush-light);
+  color: var(--sage-dark);
+  display: grid;
+  place-items: center;
+}
+
+.travel-label {
+  margin: 0 0 3px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.travel-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.travel-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.phone-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.phone-role {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.phone-link {
+  color: var(--sage-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.phone-link:hover {
+  color: var(--blush-deep);
+}
+
+/* ==========================================================================
+   7. FOOTER SECTION
+   ========================================================================== */
+.footer-section {
+  text-align: center;
+  padding-top: 32px;
+  padding-bottom: 24px;
+  border-top: 1px solid rgba(212, 154, 164, 0.35);
+}
+
+.footer-floral {
+  margin-bottom: 10px;
+}
+
+.footer-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.footer-contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.contact-name {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.contact-tel {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sage-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-tel:hover {
+  color: var(--blush-deep);
+}
+
+.btn-whatsapp {
+  background: var(--sage-deep);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+  width: 100%;
+  max-width: 280px;
+}
+
+.btn-whatsapp:hover {
+  background: var(--sage-dark);
+}
+
+.footer-signoff {
+  margin: 24px 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   TABLET & DESKTOP ENHANCEMENTS (>= 600px)
+   ========================================================================== */
+@media (min-width: 600px) {
+  .main-content {
+    padding: 0 24px 56px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .hero-portrait-wrap {
+    width: 310px;
+    height: 384px;
+  }
+
+  .arch-frame {
+    width: 248px;
+    height: 332px;
+    border-radius: 124px 124px 18px 18px;
+  }
+
+  .days-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .venue-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .family-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+
+  .family-parivar {
+    grid-column: 1 / -1;
+  }
+
+  .travel-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .travel-card-contacts {
+    grid-column: 1 / -1;
+  }
+
+  .footer-contacts {
+    flex-direction: row;
+    justify-content: center;
+    gap: 36px;
+  }
+}
+
+/* ==========================================================================
+   PREFERS REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .petals-layer {
+    display: none;
+  }
+
+  .open-invite-btn,
+  .open-invite-btn::after,
+  .sound-bars span,
+  .countdown-num.is-ticking {
+    animation: none !important;
+  }
+
+  .intro-overlay,
+  .envelope-flap,
+  .envelope-card,
+  .wax-seal,
+  .reveal-section,
+  .hero-anim,
+  .vine-draw,
+  .ring-blooms,
+  .event-item,
+  .event-bloom,
+  .btn,
+  .control-btn {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .reveal-section,
+  .hero-anim,
+  .ring-blooms,
+  .event-item,
+  .event-bloom {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .vine-draw {
+    stroke-dashoffset: 0 !important;
+  }
+}
