@@ -184,7 +184,7 @@ const TRANSLATIONS = {
     dharmshalaLabel: 'Dharmshala',
 
     footerCallHeading: 'For any questions, please call',
-    contactSanjay: 'Sanjay Modi',
+    contactSanjay: 'Mr. Sanjay Modi',
     contactSiddhartha: 'Siddhartha Jain',
     shareWhatsApp: 'Share on WhatsApp',
     footerSignoff: 'Siddhartha & Nikita · 13 & 14 December 2026'
@@ -299,7 +299,7 @@ const TRANSLATIONS = {
     dharmshalaLabel: 'धर्मशाला',
 
     footerCallHeading: 'किसी भी जानकारी के लिए कृपया कॉल करें',
-    contactSanjay: 'संजय मोदी',
+    contactSanjay: 'श्री संजय मोदी',
     contactSiddhartha: 'सिद्धार्थ जैन',
     shareWhatsApp: 'WhatsApp पर साझा करें',
     footerSignoff: 'सिद्धार्थ एवं निकिता · 13 एवं 14 दिसम्बर 2026'
