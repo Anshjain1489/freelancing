@@ -5,8 +5,8 @@ const CONFIG = {
   couple: {
     bride: 'Nikita Jain',
     groom: 'Siddhartha Jain',
-    shortNames: 'Nikita & Siddhartha',
-    monogram: 'N & S'
+    shortNames: 'Siddhartha & Nikita',
+    monogram: 'S & N'
   },
 
   // Countdown target: 13 Dec 2026, 3:00 PM IST (+05:30)
@@ -32,35 +32,35 @@ const CONFIG = {
   events: [
     {
       id: 'haldi-2026',
-      title: 'Nikita & Siddhartha Wedding — Haldi',
+      title: 'Siddhartha & Nikita Wedding — Haldi',
       startIST: '2026-12-13T15:00:00+05:30',
       durationHours: 2,
-      description: 'Haldi ceremony for Nikita & Siddhartha.'
+      description: 'Haldi ceremony for Siddhartha & Nikita.'
     },
     {
       id: 'ring-sangeet-2026',
-      title: 'Nikita & Siddhartha Wedding — Ring & Sangeet',
+      title: 'Siddhartha & Nikita Wedding — Ring & Sangeet',
       startIST: '2026-12-13T20:00:00+05:30',
       durationHours: 2,
       description: 'Ring ceremony and Sangeet evening.'
     },
     {
       id: 'chandan-2026',
-      title: 'Nikita & Siddhartha Wedding — Chandan',
+      title: 'Siddhartha & Nikita Wedding — Chandan',
       startIST: '2026-12-14T08:00:00+05:30',
       durationHours: 2,
       description: 'Chandan ceremony.'
     },
     {
       id: 'barat-reception-2026',
-      title: 'Nikita & Siddhartha Wedding — Barat & Reception',
+      title: 'Siddhartha & Nikita Wedding — Barat & Reception',
       startIST: '2026-12-14T11:00:00+05:30',
       durationHours: 2,
       description: 'Barat welcome and wedding reception.'
     },
     {
       id: 'panigrahan-2026',
-      title: 'Nikita & Siddhartha Wedding — Panigrahan Sanskar',
+      title: 'Siddhartha & Nikita Wedding — Panigrahan Sanskar',
       startIST: '2026-12-14T16:00:00+05:30',
       durationHours: 2,
       description: 'Panigrahan Sanskar (wedding ceremony).'
@@ -68,7 +68,7 @@ const CONFIG = {
   ],
 
   whatsappShareText:
-    'You are warmly invited to the wedding of Nikita & Siddhartha, 13 & 14 December 2026'
+    'You are warmly invited to the wedding of Siddhartha & Nikita, 13 & 14 December 2026'
 };
 
 /* ==========================================================================
@@ -76,7 +76,7 @@ const CONFIG = {
    ========================================================================== */
 const TRANSLATIONS = {
   en: {
-    pageTitle: 'Nikita & Siddhartha — Wedding Invitation (13 & 14 December 2026)',
+    pageTitle: 'Siddhartha & Nikita — Wedding Invitation (13 & 14 December 2026)',
     langBtnText: 'हिन्दी',
     langBtnAria: 'Switch language to Hindi',
     musicPlayAria: 'Play background music',
@@ -187,20 +187,20 @@ const TRANSLATIONS = {
     contactSanjay: 'Sanjay Modi',
     contactSiddhartha: 'Siddhartha Jain',
     shareWhatsApp: 'Share on WhatsApp',
-    footerSignoff: 'Nikita & Siddhartha · 13 & 14 December 2026'
+    footerSignoff: 'Siddhartha & Nikita · 13 & 14 December 2026'
   },
 
   hi: {
-    pageTitle: 'निकिता एवं सिद्धार्थ — शुभ विवाह निमंत्रण (13 एवं 14 दिसम्बर 2026)',
+    pageTitle: 'सिद्धार्थ एवं निकिता — शुभ विवाह निमंत्रण (13 एवं 14 दिसम्बर 2026)',
     langBtnText: 'English',
     langBtnAria: 'भाषा अंग्रेजी में बदलें',
     musicPlayAria: 'पार्श्व संगीत चलाएं',
     musicPauseAria: 'पार्श्व संगीत रोकें',
 
     introPretitle: 'शुभ विवाह निमंत्रण',
-    coupleShort: 'निकिता एवं सिद्धार्थ',
+    coupleShort: 'सिद्धार्थ एवं निकिता',
     introCardDate: '13 एवं 14 दिसम्बर 2026',
-    monogram: 'नि & सि',
+    monogram: 'सि & नि',
     openButton: 'निमंत्रण खोलें',
 
     heroBlessing:
@@ -302,7 +302,7 @@ const TRANSLATIONS = {
     contactSanjay: 'संजय मोदी',
     contactSiddhartha: 'सिद्धार्थ जैन',
     shareWhatsApp: 'WhatsApp पर साझा करें',
-    footerSignoff: 'निकिता एवं सिद्धार्थ · 13 एवं 14 दिसम्बर 2026'
+    footerSignoff: 'सिद्धार्थ एवं निकिता · 13 एवं 14 दिसम्बर 2026'
   }
 };
 
@@ -677,7 +677,7 @@ const TRANSLATIONS = {
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Nikita & Siddhartha Wedding//Invitation//EN',
+      'PRODID:-//Siddhartha & Nikita Wedding//Invitation//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH'
     ];
@@ -687,7 +687,7 @@ const TRANSLATIONS = {
       const end = new Date(start.getTime() + ev.durationHours * 60 * 60 * 1000);
       lines.push(
         'BEGIN:VEVENT',
-        `UID:${ev.id}@nikita-siddhartha-2026`,
+        `UID:${ev.id}@siddhartha-nikita-2026`,
         `DTSTAMP:${dtStamp}`,
         `DTSTART:${toIcsUtcString(start)}`,
         `DTEND:${toIcsUtcString(end)}`,
@@ -709,7 +709,7 @@ const TRANSLATIONS = {
 
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'nikita-siddhartha-wedding.ics';
+    link.download = 'siddhartha-nikita-wedding.ics';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
