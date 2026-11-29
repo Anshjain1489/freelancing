@@ -158,11 +158,12 @@ const TRANSLATIONS = {
     fam6: 'Mrs. Sadhana Jain',
     fam7: 'Mr. Arvind Kumar Jain',
     fam8: 'Mrs. Chanchal Jain',
-    fam9: 'Nishank Jain',
-    fam10: 'Shakshi Jain',
+    fam9: 'Mr. Nishank Jain',
+    fam10: 'Mrs. Shakshi Jain',
     fam11: 'Samay Jain',
     fam12: 'Ansh Jain',
-    fam13: '& the entire Singhai Parivar',
+    fam13: 'Dheera Jain',
+    fam14: '& the entire Singhai Parivar',
     familyNote:
       "Join us for two days filled with music, masti, laughter, delicious food and beautiful memories! Your presence and blessings will make our celebrations even more special! Can't wait to celebrate together!",
 
@@ -273,11 +274,12 @@ const TRANSLATIONS = {
     fam6: 'श्रीमती साधना जैन',
     fam7: 'श्री अरविन्द कुमार जैन',
     fam8: 'श्रीमती चंचल जैन',
-    fam9: 'निशांक जैन',
-    fam10: 'साक्षी जैन',
+    fam9: 'श्री निशांक जैन',
+    fam10: 'श्रीमती साक्षी जैन',
     fam11: 'समय जैन',
     fam12: 'अंश जैन',
-    fam13: 'एवं समस्त सिंघई परिवार',
+    fam13: 'धीरा जैन',
+    fam14: 'एवं समस्त सिंघई परिवार',
     familyNote:
       'संगीत, मस्ती, हँसी-ठिठोली, स्वादिष्ट व्यंजनों और खूबसूरत यादों से भरे इन दो दिनों में हमारे साथ शामिल हों! आपकी उपस्थिति और आशीर्वाद हमारे उत्सव को और भी खास बना देंगे। आप सभी के साथ इस खुशी को मनाने का बेसब्री से इंतज़ार है!',
 
